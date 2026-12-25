@@ -1,0 +1,85 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { panels } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const groups = [
+  { legend: "Обшивка OSB 10 мм", items: panels.filter((p) => p.osb === 10) },
+  { legend: "Обшивка OSB 12 мм", items: panels.filter((p) => p.osb === 12) },
+];
+const pct = (mm: number) => ((mm / 240) * 100).toFixed(3) + "%";
+const ticks = [0, 50, 100, 150, 200];
+// Pure CSS state (no script): the checked radio sets the layer sizes and shows its price and dimensions.
+const rules = panels
+  .map((p) => `.sip:has(#${p.id}:checked) .xsec{--osb:${p.osb};--core:${p.core}}` +
+    `.sip:has(#${p.id}:checked) [data-for="${p.id}"]{opacity:1;visibility:visible;transition-delay:0s}`)
+  .join("") +
+  `@supports not selector(:has(*)){[data-for="p160"]{opacity:1;visibility:visible}}`;
+const osbName = (p: (typeof panels)[number]) => (p.egger ? "OSB Egger" : "OSB");
+---
+<section id="sip" class="sip section" data-rec="W-R004,SE-R005">
+  <style is:inline set:html={rules}></style>
+  <div class="container sip__grid">
+    <div class="sip__copy">
+      <div class="section__head section__head--tight">
+        <h2>SIP-панелі 2500×1250 мм: шість товщин</h2>
+        <p class="section__lede">Оберіть товщину: переріз нижче намальовано в масштабі, ціна вказана за одну панель.</p>
+      </div>
+      <div class="sip__groups">
+        {groups.map((g) => (
+          <fieldset class="seg">
+            <legend>{g.legend}</legend>
+            <div class="seg__row">
+              {g.items.map((p) => (
+                <>
+                  <input class="seg__input" type="radio" name="sip-thickness" id={p.id} value={p.id} checked={p.id === "p160"} />
+                  <label class="seg__label" for={p.id}>{p.total}<small>мм</small></label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <ul class="sip__notes">
+        <li>Утеплювач — пінополістирол (ПСБ), вибірка під брус.</li>
+        <li>З’єднання панелей: тип «Т», «Т1» та по довжині.</li>
+        <li>Інші розміри — під замовлення.</li>
+      </ul>
+      <div class="futures"><FutureLink note="Розділ у розробці">Усі товщини й розміри</FutureLink></div>
+    </div>
+
+    <div class="sheet-card">
+      <div class="sheet-card__top">
+        <div class="prices" aria-live="polite">
+          {panels.map((p) => (
+            <div class="price" data-for={p.id}>
+              <p class="price__value num">{p.price} грн</p>
+              <p class="price__unit">за панель 2500×1250 мм (3,125 м²), товщина {p.total} мм</p>
+              <p class="price__layers">{osbName(p)} {p.osb} мм, пінополістирол {p.core} мм, {osbName(p)} {p.osb} мм</p>
+            </div>
+          ))}
+        </div>
+        <img class="sip__render" src={B + "img/panel-820.webp"} srcset={`${B}img/panel-480.webp 480w, ${B}img/panel-820.webp 820w`} sizes="(min-width: 1024px) 340px, calc(100vw - 72px)" width="820" height="465" loading="lazy" decoding="async" alt="SIP-панель 2500×1250 мм: дві плити OSB і шар пінополістиролу між ними" />
+      </div>
+      <figure class="xsec" aria-label="Переріз панелі в масштабі">
+        <div class="xsec__dims" aria-hidden="true">
+          {panels.map((p) => (
+            <div class="xsec__set" data-for={p.id}>
+              <span class="xsec__dim" style={`left:${pct(p.osb / 2)}`} data-v={String(p.osb)}></span>
+              <span class="xsec__dim" style={`left:${pct(p.osb + p.core / 2)}`} data-v={String(p.core)}></span>
+              <span class="xsec__dim" style={`left:${pct(p.osb * 1.5 + p.core)}`} data-v={String(p.osb)}></span>
+            </div>
+          ))}
+        </div>
+        <div class="xsec__body" aria-hidden="true">
+          <span class="xsec__layer xsec__layer--a"></span>
+          <span class="xsec__layer xsec__layer--core"></span>
+          <span class="xsec__layer xsec__layer--b"></span>
+        </div>
+        <div class="xsec__scale" aria-hidden="true">
+          {ticks.map((t) => <span class="xsec__tick" style={`left:${pct(t)}`} data-v={String(t)}></span>)}
+        </div>
+        <figcaption class="xsec__total">Масштаб: шкала в міліметрах, OSB — по краях, утеплювач — посередині.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

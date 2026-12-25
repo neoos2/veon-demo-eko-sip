@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import Hero from "../components/Hero.astro";
+import Sip from "../components/Sip.astro";
+import Beams from "../components/Beams.astro";
+import Kits from "../components/Kits.astro";
+import Assembly from "../components/Assembly.astro";
+import Contacts from "../components/Contacts.astro";
+import { phones, email, facebook } from "../data/site";
+const B = import.meta.env.BASE_URL;
+
+const title = "SIP-панелі й двотаврові балки від виробника в Тернополі | Еко-СІП";
+const description = "SIP-панелі 2500×1250 мм — від 2350 грн за панель, двотаврові дерев’яні балки — від 525 грн/шт, домокомплекти й монтаж 1050–1250 грн/м². Тернопіль, вул. Руська 9.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Еко-СІП",
+  image: B + "img/kit-mk1-1184.webp",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Руська, 9", addressLocality: "Тернопіль", postalCode: "46001", addressCountry: "UA" },
+  telephone: phones.map((p) => p.tel),
+  email,
+  sameAs: [facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Sip />
+  <Beams />
+  <Kits />
+  <Assembly />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

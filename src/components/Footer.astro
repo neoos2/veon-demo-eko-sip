@@ -1,0 +1,28 @@
+---
+import Mark from "./Mark.astro";
+import { nav, phones, email, facebook, address, mapUrl } from "../data/site";
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+---
+<footer class="site-footer" data-rec="W-R002,W-R013,S-R009,MA-R003">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href={prefix + "#top"} aria-label="Еко-СІП, на початок сторінки"><Mark /><span>Еко-СІП</span></a>
+        <p class="small" style="margin-top: var(--s-2)">SIP-панелі, двотаврові балки й домокомплекти. Виробництво в Тернополі.</p>
+      </div>
+      <nav aria-label="Розділи сторінки">
+        <ul class="footer__nav">
+          {nav.map((n) => <li><a href={prefix + "#" + n.id}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="footer__contacts">
+        {phones.map((p) => <li><a href={"tel:" + p.tel}>{p.text}</a></li>)}
+        <li><a href={"mailto:" + email}>{email}</a></li>
+        <li><a href={mapUrl} target="_blank" rel="noopener">{address}</a></li>
+        <li><a href={facebook} target="_blank" rel="noopener">Eco-sip у Facebook</a></li>
+      </ul>
+    </div>
+    <p class="footer__base">© 2026 Еко-СІП</p>
+  </div>
+</footer>

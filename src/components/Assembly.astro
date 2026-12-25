@@ -1,0 +1,39 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const main = phones[0];
+const side = [
+  { img: "node-t", w: [400, 720], h: 629, wmax: 720, alt: "Дві SIP-панелі, з’єднані під прямим кутом через брус", cap: "З’єднання стін: тип «Т»" },
+  { img: "node-base", w: [400, 720], h: 545, wmax: 720, alt: "Стіна з SIP-панелі на обв’язувальному брусі фундаменту, поруч балки перекриття й OSB", cap: "Опора стіни на фундамент" },
+  { img: "node-ridge", w: [400, 540], h: 448, wmax: 540, alt: "Дві SIP-панелі даху, з’єднані в коник через брус", cap: "Коник даху" },
+];
+const src = (n: string, w: number) => `${B}img/${n}-${w}.webp`;
+---
+<section id="assembly" class="assembly section" data-rec="W-R011">
+  <div class="container">
+    <div class="section__head">
+      <h2>Монтаж домокомплектів 1050–1250 грн/м²</h2>
+      <p class="section__lede">Монтуємо стандартні домокомплекти. Ось як з’єднуються деталі, з яких складається будинок.</p>
+    </div>
+    <div class="nodes">
+      <figure class="node node--main">
+        <img src={src("node-floor", 900)} srcset={`${src("node-floor", 480)} 480w, ${src("node-floor", 900)} 900w`} sizes="(min-width: 1024px) 700px, calc(100vw - 40px)" width="900" height="509" loading="lazy" decoding="async" alt="Вузол перекриття: двотаврові балки, плита OSB і брус на SIP-панелі стіни" />
+        <figcaption>Перекриття: балка двотаврова, OSB, брус, SIP-панель</figcaption>
+      </figure>
+      <div class="nodes__side">
+        {side.map((n) => (
+          <figure class="node">
+            <img src={src(n.img, n.wmax)} srcset={`${src(n.img, n.w[0])} ${n.w[0]}w, ${src(n.img, n.w[1])} ${n.w[1]}w`} sizes="(min-width: 1024px) 200px, 40vw" width={n.wmax} height={n.h} loading="lazy" decoding="async" alt={n.alt} />
+            <figcaption>{n.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class="assembly__cta">
+      <a class="btn btn--call" href={"tel:" + main.tel} data-rec="W-R002"><Icon name="phone" /><span>Зателефонувати <span class="btn__num">{main.text}</span></span></a>
+      <FutureLink note="Розділ у розробці">Технологія монтажу</FutureLink>
+    </div>
+  </div>
+</section>

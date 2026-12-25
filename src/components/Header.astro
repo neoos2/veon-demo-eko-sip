@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import Mark from "./Mark.astro";
+import { nav, phones } from "../data/site";
+// prefix: "" on the home page (pure anchors), BASE_URL on 404 so anchors lead back to the home page.
+interface Props { prefix?: string; }
+const { prefix = "" } = Astro.props;
+const main = phones[0];
+---
+<header class="site-header" data-rec="W-R001,W-R002,GA-R001,MA-R001,W-R017">
+  <div class="container site-header__bar">
+    <a class="brand" href={prefix + "#top"} aria-label="Еко-СІП, на початок сторінки"><Mark /><span>Еко-СІП</span></a>
+    <nav class="nav" id="site-nav" aria-label="Розділи">
+      <ul class="nav__list">
+        {nav.map((n) => <li><a class="nav__link" href={prefix + "#" + n.id}>{n.label}</a></li>)}
+      </ul>
+      <div class="nav__phones">
+        {phones.map((p) => (
+          <a class="btn btn--line" href={"tel:" + p.tel}><Icon name="phone" /><span class="btn__num">{p.text}</span></a>
+        ))}
+      </div>
+    </nav>
+    <a class="btn btn--line header-call" href={"tel:" + main.tel}><Icon name="phone" /><span class="btn__num">{main.text}</span></a>
+    <a class="icon-btn header-tel" href={"tel:" + main.tel} aria-label={"Зателефонувати " + main.text}><Icon name="phone" /></a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span class="menu-btn__open"><Icon name="menu" /></span><span class="menu-btn__close"><Icon name="close" /></span>
+    </button>
+  </div>
+</header>

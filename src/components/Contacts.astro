@@ -1,0 +1,36 @@
+---
+import { phones, email, facebook, address, mapUrl } from "../data/site";
+---
+<section id="contacts" class="contacts section" data-rec="W-R002,W-R013,S-R009,MA-R003,SE-R004">
+  <div class="container contacts__grid">
+    <div>
+      <div class="section__head">
+        <h2>Контакти в Тернополі</h2>
+        <p class="section__lede">Панелі, балки й домокомплекти — з виробництва на вул. Руська 9.</p>
+      </div>
+      <dl class="contacts__list">
+        <div class="contacts__row">
+          <dt>Адреса:</dt>
+          <dd><span>{address}</span> <a class="text-link small" href={mapUrl} target="_blank" rel="noopener">Відкрити на карті</a></dd>
+        </div>
+        <div class="contacts__row">
+          <dt>Тел.:</dt>
+          <dd>{phones.map((p) => <a class="contacts__phone" href={"tel:" + p.tel}>{p.text}</a>)}</dd>
+        </div>
+        <div class="contacts__row">
+          <dt>E-mail:</dt>
+          <dd><a class="text-link" href={"mailto:" + email}>{email}</a></dd>
+        </div>
+        <div class="contacts__row">
+          <dt>Facebook:</dt>
+          <dd><a class="text-link" href={facebook} target="_blank" rel="noopener">сторінка Eco-sip</a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="contacts__notes">
+      <p class="contacts__note-big">Самовивіз домокомплектів — із виробництва (EXW).</p>
+      <p class="muted">Зателефонуйте перед приїздом.</p>
+      <p class="muted">Перелік панелей чи балок можна надіслати на e-mail.</p>
+    </div>
+  </div>
+</section>

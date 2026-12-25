@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const main = phones[0];
+const src = (w: number) => B + "img/kit-mk1-" + w + ".webp";
+---
+<section id="hero" class="hero" data-rec="W-R003,W-R012,W-R014,GA-R003,SE-R001,SE-R002,SE-R003,W-R016,W-R018">
+  <div class="container">
+    <h1>SIP-панелі, двотаврові балки й домокомплекти від виробника в Тернополі</h1>
+    <div class="hero__row">
+      <p class="hero__lede">Власне виробництво на вул. Руська 9: ціни панелей, балок і монтажу відкрито, без запиту на розрахунок.</p>
+      <div class="hero__actions">
+        <a class="btn btn--call" href={"tel:" + main.tel} data-rec="W-R002"><Icon name="phone" /><span>Зателефонувати <span class="btn__num">{main.text}</span></span></a>
+        <a class="btn btn--line" href="#sip">Ціни на панелі</a>
+      </div>
+    </div>
+    <div class="sheet" data-rec="W-R004">
+      <img
+        class="sheet__img"
+        src={src(1184)}
+        srcset={`${src(480)} 480w, ${src(800)} 800w, ${src(1184)} 1184w`}
+        sizes="(min-width: 1024px) 560px, calc(100vw - 40px)"
+        width="1184" height="888"
+        alt="Розібраний домокомплект MK1: стіни з SIP-панелей, перекриття з двотаврових балок, крокви й фронтони даху"
+        fetchpriority="high" decoding="async"
+      />
+      <ul class="tags" aria-label="Ціни деталей будинку">
+        <li>
+          <span class="leader" aria-hidden="true"></span>
+          <a class="tag" href="#sip">
+            <span class="tag__name">SIP-панель 2500×1250 мм</span>
+            <span class="tag__price num">від 2350 грн</span>
+            <span class="tag__unit">за панель</span>
+          </a>
+        </li>
+        <li>
+          <span class="leader" aria-hidden="true"></span>
+          <a class="tag" href="#beams">
+            <span class="tag__name">Двотаврова балка БД20–БД40</span>
+            <span class="tag__price num">від 525 грн/шт</span>
+            <span class="tag__unit">від 210 грн/м.п.</span>
+          </a>
+        </li>
+        <li>
+          <span class="leader" aria-hidden="true"></span>
+          <a class="tag" href="#assembly">
+            <span class="tag__name">Монтаж домокомплекту</span>
+            <span class="tag__price num">1050–1250 грн/м²</span>
+            <span class="tag__unit">стандартні домокомплекти</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

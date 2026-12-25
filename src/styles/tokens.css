@@ -1,0 +1,47 @@
+/* Hallmark · shape: spec-sheet · genre: modern-minimal · theme: custom · job: buy · idea: "Будинок, розкладений на деталі, і в кожної деталі своя ціна" · vibe: "креслення виробника, OSB, точні ціни, спокій"
+ * paper: #F1F2EE · accent: #2E6A20 · display: Geologica · body: Onest · hero: H1 на всю сітку, під ним аркуш з розібраним домокомплектом і трьома цінниками на виносних лініях, речення й дія між заголовком і аркушем · nav: знак із трьох шарів панелі, 5 якорів, кнопка-номер праворуч; на телефоні меню й кнопка-телефон · footer: смуга кольору OSB з контактами й якорями · imagery: the product · signature: перемикач товщини, переріз панелі в масштабі з ціною
+ * axes: mineral/geologica/brand-accent · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, ціни й розміри стали самою графікою (переріз і профілі в масштабі) */
+/* Hallmark · waive 7b · --color-surface and --color-accent-ink are #FFFFFF · concept.md (veon-concept colors) sets #FFFFFF as the surface and the text on the call button; client renders sit on white */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #F1F2EE;
+  --color-surface: #FFFFFF;
+  --color-text: #1C2220;
+  --color-muted: #555D58;
+  --color-osb: #D6A15C;
+  --color-accent: #2E6A20;
+  --color-accent-hover: #24561A;
+  --color-accent-ink: #FFFFFF;
+  --color-border: #757C77;
+  --color-line: #C9CCC6;
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+
+  --fs-xs: 0.875rem;   /* 14 */
+  --fs-s: 1.0625rem;   /* 17 */
+  --fs-m: 1.3125rem;   /* 21 */
+  --fs-l: 1.75rem;     /* 28 */
+  --fs-xl: 2.5rem;     /* 40 */
+  --fs-xxl: clamp(2.25rem, 1.2rem + 3.4vw, 4rem); /* 36 → 64 */
+
+  --s-1: 0.5rem;  /* 8 */
+  --s-2: 1rem;    /* 16 */
+  --s-3: 1.5rem;  /* 24 */
+  --s-4: 2rem;    /* 32 */
+  --s-5: 3rem;    /* 48 */
+  --s-6: 4rem;    /* 64 */
+  --section: clamp(4.5rem, 3rem + 5vw, 8rem); /* 72 → 128 */
+
+  --radius: 4px;
+  --tap: 44px;
+  --btn-h: 52px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --space: clamp(1.25rem, 0.9rem + 1.2vw, 2rem); /* 20 → 32 */
+  --container: 1280px;
+  --gutter: 24px;
+}

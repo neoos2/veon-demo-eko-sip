@@ -1,0 +1,50 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { beams } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const ticks = [100, 200, 300, 400];
+---
+<section id="beams" class="beams section" data-rec="W-R004">
+  <div class="container">
+    <div class="beams__top">
+      <div class="section__head">
+        <h2>Двотаврові дерев’яні балки БД20–БД40</h2>
+        <p class="section__lede">Виготовляємо балки самі, разом із SIP-панелями. Висоти нижче показано в одному масштабі.</p>
+      </div>
+      <img class="beams__render" src={B + "img/beam-778.webp"} srcset={`${B}img/beam-480.webp 480w, ${B}img/beam-778.webp 778w`} sizes="(min-width: 1024px) 480px, calc(100vw - 40px)" width="778" height="441" loading="lazy" decoding="async" alt="Двотаврова дерев’яна балка: дві полиці з бруса і стінка з OSB" />
+    </div>
+
+    <div class="chart" data-grow>
+      <div class="chart__scroll" tabindex="0" role="region" aria-label="Балки БД20–БД40: висота і ціни">
+        <ul class="chart__cols">
+          <li class="chart__ruler" aria-hidden="true">
+            <div class="chart__plot chart__plot--ruler">
+              {ticks.map((t) => <span class="chart__tick" style={`--v:${t}`} data-v={String(t)}></span>)}
+            </div>
+            <span class="chart__meta">мм</span>
+          </li>
+          {beams.map((b) => (
+            <li class="chart__col">
+              <div class="chart__plot" aria-hidden="true">
+                <span class="chart__grid"></span>
+                <span class="ibeam" style={`--h:${b.h}`}>
+                  <span class="ibeam__flange"></span><span class="ibeam__web"></span><span class="ibeam__flange"></span>
+                  <span class="ibeam__h" data-v={String(b.h)}></span>
+                </span>
+              </div>
+              <h3 class="chart__name">{b.name}</h3>
+              <p class="chart__price num">{b.pcs} грн/шт</p>
+              <p class="chart__lm num">{b.lm} грн/м.п.</p>
+              <p class="chart__meta">{b.size}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="beams__note">
+      <p>Балки одинарні та подвійні, довжина 2500, 3750, 5000 мм та інші.</p>
+      <div class="futures"><FutureLink note="Розділ у розробці">Балки: одинарні та подвійні</FutureLink></div>
+    </div>
+  </div>
+</section>

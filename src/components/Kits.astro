@@ -1,0 +1,62 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { kits, rate, money, phones } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const main = phones[1];
+const rules = kits
+  .map((k) => `.kits:has(#k-${k.id}:checked) [data-kit="${k.id}"]{opacity:1;visibility:visible;transition-delay:0s}`)
+  .join("") + `@supports not selector(:has(*)){[data-kit="mk1"]{opacity:1;visibility:visible}}`;
+const img = (name: string, w: number) => `${B}img/${name}-${w}.webp`;
+---
+<section id="kits" class="kits section" data-rec="W-R004,W-R011">
+  <style is:inline set:html={rules}></style>
+  <div class="container kits__grid">
+    <div class="kits__copy">
+      <div class="section__head section__head--tight">
+        <h2>Домокомплекти 72, 88 і 95 м²</h2>
+        <p class="section__lede">Комплект у розібраному вигляді: стіни з SIP-панелей, перекриття з двотаврових балок, дах.</p>
+      </div>
+      <fieldset class="seg">
+        <legend>Домокомплект</legend>
+        <div class="seg__row">
+          {kits.map((k) => (
+            <>
+              <input class="seg__input" type="radio" name="kit" id={"k-" + k.id} value={k.id} checked={k.id === "mk1"} />
+              <label class="seg__label" for={"k-" + k.id}>{k.name}<small>{k.area} м²</small></label>
+            </>
+          ))}
+        </div>
+      </fieldset>
+      <div class="kits__area" aria-live="polite">
+        {kits.map((k) => (
+          <div class="area" data-kit={k.id}>
+            <p class="area__value num">{k.area} м²</p>
+            <p>Монтаж за ставкою {rate.min}–{rate.max} грн/м²: для {k.area} м² — від {money(rate.min * k.area)} до {money(rate.max * k.area)} грн.</p>
+            <p class="small muted">Розрахунок: ставка × площа, {rate.min} × {k.area} і {rate.max} × {k.area}.</p>
+          </div>
+        ))}
+      </div>
+      <div class="kits__exw">
+        <p>Ціна комплекту EXW (самовивіз із виробництва) — за телефоном.</p>
+        <a class="btn btn--line" href={"tel:" + main.tel}><Icon name="phone" /><span class="btn__num">{main.text}</span></a>
+      </div>
+      <div class="futures">
+        <FutureLink note="Розділ у розробці">Сторінки домокомплектів</FutureLink>
+        <FutureLink note="Розділ у розробці">Модульні будинки: каркасні та із SIP</FutureLink>
+      </div>
+    </div>
+    <div class="kits__stage">
+      {kits.map((k) => (
+        <img
+          class="kits__img" data-kit={k.id}
+          src={img(k.img, 1184)}
+          srcset={`${img(k.img, 480)} 480w, ${img(k.img, 800)} 800w, ${img(k.img, 1184)} 1184w`}
+          sizes="(min-width: 1024px) 700px, calc(100vw - 40px)"
+          width="1184" height="888" loading="lazy" decoding="async"
+          alt={`Домокомплект ${k.name} ${k.area} м² у розібраному вигляді`}
+        />
+      ))}
+    </div>
+  </div>
+</section>

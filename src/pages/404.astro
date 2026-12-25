@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const B = import.meta.env.BASE_URL;
+---
+<Base lang="uk" title="Сторінку не знайдено | Еко-СІП" description="Сторінку не знайдено. Перейдіть на головну Еко-СІП: SIP-панелі, балки й домокомплекти в Тернополі.">
+  <Header slot="header" prefix={B} />
+  <section class="section">
+    <div class="container section__head">
+      <h1>Сторінку не знайдено</h1>
+      <p class="section__lede">Можливо, адресу введено з помилкою. Ціни на панелі, балки й домокомплекти — на головній.</p>
+      <p><a class="btn btn--call" href={B}>На головну</a></p>
+    </div>
+  </section>
+  <Footer slot="footer" prefix={B} />
+</Base>

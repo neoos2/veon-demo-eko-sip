@@ -1,0 +1,6 @@
+---
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+const main = phones[0];
+---
+<a class="callbar" href={"tel:" + main.tel} data-rec="W-R002,GA-R002,MA-R002"><Icon name="phone" /><span>Зателефонувати <span class="btn__num">{main.text}</span></span></a>
